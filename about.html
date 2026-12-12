@@ -657,7 +657,6 @@ const CONFIG = {
   linkedin: 'https://www.linkedin.com/company/alphamarr/',
   heroVideo:'',            // e.g. 'media/hero.mp4'
   heroImage:'',            // e.g. 'media/hero.jpg'
-  formsubmit:'https://formsubmit.co/ajax/contact@alphamarr.com', // sends RFQs straight to the inbox (FormSubmit)
   rfqEndpoint:'',           // optional: Google Apps Script URL that stores RFQs in a Sheet (else: email)
   stockSheetId:'1Q0WPEy0Yf9Ky9sABkIkAcfdCEN1LKrWsT6ZSjc82dYg',         // Google Sheet ID for live stock (shared: anyone with link can view)
   fleetMedia:'fleet.webp'            // e.g. 'media/pirogues.jpg' or '.mp4'
@@ -1262,17 +1261,6 @@ async function sendRfq(e){
   'Notes: '+g('notes'),'','Language: '+L+' · Sent from alphamarr.com'];
  const body=lines.join('\n');
  const ok=$('#rqOk');
- const subj=MEET?ref+' – Meeting request – '+g('company'):ref+' – '+sp+' – '+g('qty')+' '+E('u_'+g('unit'))+' – '+g('dest');
- if(CONFIG.formsubmit){
-  const btn=$('#rform').querySelector('[type=submit]');if(btn)btn.disabled=true;ok.textContent='⏳ '+ref;ok.hidden=false;
-  const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),90000);
-  try{const r=await fetch(CONFIG.formsubmit,{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:subj,_replyto:g('email'),_template:'box',_captcha:'false',Reference:ref,Species:sp,Size:g('size'),Form:E('fm_'+g('form')),Quantity:g('qty')+' '+E('u_'+g('unit')),Destination:g('dest'),Delivery:g('deliv'),Incoterm:g('inco'),Packing:g('pack'),Company:g('company'),Name:g('name'),email:g('email'),Phone:g('phone'),Notes:g('notes'),Language:L})});
-   const j=await r.json().catch(()=>({}));
-   clearTimeout(tm);if(btn)btn.disabled=false;
-   if(r.ok&&(j.success===true||j.success==='true')){ok.textContent='✅ '+t('rq_ok').replace('{r}',ref);ok.hidden=false;$('#rform').reset();renderRfq();return}
-  }catch(err){}
-  clearTimeout(tm);if(btn)btn.disabled=false;
- }
  if(CONFIG.rfqEndpoint){
   try{await fetch(CONFIG.rfqEndpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({ref,lang:L,species:sp,size:g('size'),form:g('form'),qty:g('qty'),unit:g('unit'),dest:g('dest'),deliv:g('deliv'),inco:g('inco'),pack:g('pack'),company:g('company'),name:g('name'),email:g('email'),phone:g('phone'),notes:g('notes')})});
    ok.textContent='✅ '+t('rq_ok').replace('{r}',ref);ok.hidden=false;$('#rform').reset();renderRfq();return}catch(err){}
