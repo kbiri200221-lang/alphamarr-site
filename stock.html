@@ -337,6 +337,25 @@ table.stk{width:100%;border-collapse:collapse;font-size:15px;min-width:720px}
 .supbig i{font-style:normal;transition:.2s}.supbig:hover i{transform:translateX(5px)}[dir=rtl] .supbig i{transform:scaleX(-1)}
 .supbig svg{width:22px;height:22px}
 @media(max-width:800px){.supband .wrap{grid-template-columns:1fr}.supband .sbcta{text-align:start}}
+
+.trust{background:#0e3a5c;color:#fff;padding:22px 0}
+.trust .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;justify-content:center}
+.trust .tl{font-weight:700;font-size:15px;color:#cfe8f7}
+.trust .tb{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.trust .tb img{width:46px;height:46px;border-radius:50%;background:#fff;padding:3px;object-fit:contain}
+.lots2{padding:56px 0 40px;background:#f5f1ea}
+.lots2 h2{margin-bottom:6px}
+.lots2 p{color:#5b6b7c}
+.lrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 8px}
+.lcard{flex:0 0 240px;scroll-snap-align:start;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(11,26,43,.08);cursor:pointer;border:0;padding:0;text-align:left;font:inherit;color:inherit}
+html[dir=rtl] .lcard{text-align:right}
+.lcard img{width:100%;height:180px;object-fit:cover;display:block}
+.lcard span{display:block;padding:10px 12px 12px}
+.lcard small{display:block;color:#5b6b7c;font-size:13px}
+.vbox .pvplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,26,43,.18);pointer-events:none}
+.vbox .pvplay i{width:86px;height:86px;border-radius:50%;background:#1f8ecb;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.vbox .pvplay i:after{content:'';border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent #fff;margin-left:6px}
+.vbox.on .pvplay{display:none}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"AlphaMarr — Seafood export & trading from Nouadhibou, Mauritania","description":"Our pirogue fleet, octopus, lobster, mullet roe, ribbonfish, fishmeal & fish oil trading, cold storage, container loading and export services.","thumbnailUrl":"https://alphamarr.com/video-poster.jpg","uploadDate":"2026-09-30","duration":"PT35S","contentUrl":"https://alphamarr.com/alphamarr-video.mp4"}</script>
 <script>(function(){var m=location.pathname.match(/\/(about|stock|news|contact)(?:\.html)?$/);document.documentElement.setAttribute('data-page',m?m[1]:'home')})();</script>
@@ -355,94 +374,84 @@ html[data-page=about] #about,html[data-page=stock] #stock,html[data-page=news] #
    <span><span class="a">alpha</span>marr</span>
   </a>
   <nav class="menu" id="menu">
-   <a href="/about.html" data-i="nav_about"></a>
-   <a href="/#services" data-i="nav_services"></a>
-   <a href="/#products" data-i="nav_products"></a>
-   <a href="/stock.html" class="livelink"><i class="dot"></i><span data-i="nav_stock"></span></a>
-   <a href="/about.html#fleet" data-i="nav_fleet"></a>
-      <a href="/#markets" data-i="nav_markets"></a>
-   <a href="/news.html" data-i="nav_news"></a>
-   <a href="/contact.html" data-i="ft_contact"></a>
+   <a href="/about.html" data-i="nav_about">About us</a>
+   <a href="/#services" data-i="nav_services">Services</a>
+   <a href="/#products" data-i="nav_products">Products</a>
+   <a href="/stock.html" class="livelink"><i class="dot"></i><span data-i="nav_stock">Live stock</span></a>
+   <a href="/about.html#fleet" data-i="nav_fleet">Our fleet</a>
+      <a href="/#markets" data-i="nav_markets">Markets</a>
+   <a href="/news.html" data-i="nav_news">News</a>
+   <a href="/contact.html" data-i="ft_contact">Contact</a>
   </nav>
   <div class="right">
    <div class="langsel" id="langsel">
     <button type="button" class="lang" id="langBtn" aria-label="Language" onclick="event.stopPropagation();document.getElementById('langsel').classList.toggle('open')"><span id="langFlag"></span><span class="car">▾</span></button>
     <div class="langmenu"><button type="button" data-l="en" title="English" aria-label="English" onclick="setLang('en');closeLang()"><svg viewBox="0 0 60 30"><clipPath id="u"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#u)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></button><button type="button" data-l="fr" title="Français" aria-label="Français" onclick="setLang('fr');closeLang()"><svg viewBox="0 0 3 2"><path fill="#ED2939" d="M0 0h3v2H0z"/><path fill="#fff" d="M0 0h2v2H0z"/><path fill="#002395" d="M0 0h1v2H0z"/></svg></button><button type="button" data-l="es" title="Español" aria-label="Español" onclick="setLang('es');closeLang()"><svg viewBox="0 0 3 2"><path fill="#AA151B" d="M0 0h3v2H0z"/><path fill="#F1BF00" d="M0 .5h3v1H0z"/></svg></button><button type="button" data-l="zh" title="中文" aria-label="中文" onclick="setLang('zh');closeLang()"><svg viewBox="0 0 30 20"><path fill="#DE2910" d="M0 0h30v20H0z"/><path fill="#ffde00" d="M5 3l.9 2.7h2.8L6.4 7.4l.9 2.7L5 8.4 2.7 10.1l.9-2.7L1.3 5.7h2.8z"/><circle cx="10" cy="2" r=".8" fill="#ffde00"/><circle cx="12" cy="4" r=".8" fill="#ffde00"/><circle cx="12" cy="7" r=".8" fill="#ffde00"/><circle cx="10" cy="9" r=".8" fill="#ffde00"/></svg></button><button type="button" data-l="ar" title="العربية" aria-label="العربية" onclick="setLang('ar');closeLang()"><svg viewBox="0 0 30 20"><path fill="#D01C1F" d="M0 0h30v20H0z"/><path fill="#00A95C" d="M0 3h30v14H0z"/><path fill="#FFD700" d="M9.2 8.6a5.8 5.8 0 0 0 11.6 0 6.4 5.6 0 0 1-11.6 0z"/><path fill="#FFD700" d="M15 5l.6 1.8h1.9l-1.5 1.1.6 1.8-1.6-1.1-1.6 1.1.6-1.8-1.5-1.1h1.9z"/></svg></button><button type="button" data-l="tr" title="Türkçe" aria-label="Türkçe" onclick="setLang('tr');closeLang()"><svg viewBox="0 0 30 20"><path fill="#E30A17" d="M0 0h30v20H0z"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.25" cy="10" r="4" fill="#E30A17"/><path fill="#fff" d="M15.00 10.00L16.49 9.48L16.52 7.91L17.47 9.16L18.98 8.71L18.08 10.00L18.98 11.29L17.47 10.84L16.52 12.09L16.49 10.52z"/></svg></button><button type="button" data-l="ru" title="Русский" aria-label="Русский" onclick="setLang('ru');closeLang()"><svg viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#0039A6" d="M0 6.67h30v6.66H0z"/><path fill="#D52B1E" d="M0 13.33h30V20H0z"/><path fill="none" stroke="#d0d7de" stroke-width=".6" d="M.3.3h29.4v19.4H.3z"/></svg></button></div>
    </div>
-   <a href="market/#inscription" class="btn supbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l1.5 5a3 3 0 0 1-5.5 1.7A3 3 0 0 1 12 12a3 3 0 0 1-4-1.3A3 3 0 0 1 2.5 9zM5 13.5V20h14v-6.5M9.5 20v-4h5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i="nav_supplier"></span></a>
-   <a href="#rfq" class="btn" data-i="quote"></a>
+   <a href="market/#inscription" class="btn supbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l1.5 5a3 3 0 0 1-5.5 1.7A3 3 0 0 1 12 12a3 3 0 0 1-4-1.3A3 3 0 0 1 2.5 9zM5 13.5V20h14v-6.5M9.5 20v-4h5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i="nav_supplier">Become a supplier</span></a>
+   <a href="#rfq" class="btn" data-i="quote">Request a quote</a>
    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button>
   </div>
  </div>
 </header>
 
-<section id="film" class="film">
- <div class="wrap">
-  <div>
-   <span class="tag" data-i="vd_tag"></span>
-   <h2 data-i="vd_h2"></h2>
-   <p data-i="vd_p"></p>
-   <a href="#rfq" class="vcta"><span data-i="quote"></span> →</a>
-  </div>
-  <div class="vbox">
-   <video id="amVid" autoplay muted loop playsinline preload="auto" poster="video-poster.jpg" onclick="this.paused?this.play():this.pause()"><source src="alphamarr-video.mp4" type="video/mp4"></video>
-  </div>
- </div>
-</section>
 
 <section class="hero" id="top">
  <!-- HERO MEDIA: put a video (media/hero.mp4) or photo here once available -->
  <div id="heroMedia"></div>
  <div class="wrap">
   <div>
-   <span class="tag" data-i="hero_tag"></span>
-   <h1 data-i="hero_h1"></h1>
-   <p data-i="hero_p"></p>
+   <span class="tag" data-i="hero_tag">Seafood export · Trading · Export services</span>
+   <h1 data-i="hero_h1">From Mauritanian waters to your port — sourced, traced and delivered.</h1>
+   <p data-i="hero_p">AlphaMarr is a seafood export and trading company based in Nouadhibou. We fish with our own pirogue fleet, trade fishmeal and fish oil, and help any company export from Mauritania — with full traceability from the boat to your warehouse.</p>
    <div class="intents">
-    <a href="#rfq" class="intent pri"><b>🛒</b><span><strong data-i="in_buy"></strong><br><small data-i="in_buy_s"></small></span></a>
-    <a href="#stock" class="intent"><b>📦</b><span><strong data-i="in_av"></strong><br><small data-i="in_av_s"></small></span></a>
-    <a href="#ftcontact" class="intent" onclick="goContact()"><b>🤝</b><span><strong data-i="in_meet"></strong><br><small data-i="in_meet_s"></small></span></a>
-    <a href="market/#inscription" class="intent sup"><b>🏭</b><span><strong data-i="in_sup"></strong><br><small data-i="in_sup_s"></small></span></a>
+    <a href="#rfq" class="intent pri"><b>🛒</b><span><strong data-i="in_buy">I want to buy</strong><br><small data-i="in_buy_s">Tell us the species, size and volume you need</small></span></a>
+    <a href="#stock" class="intent"><b>📦</b><span><strong data-i="in_av">See availability</strong><br><small data-i="in_av_s">Live stock from Nouadhibou, updated by our team</small></span></a>
+    <a href="#ftcontact" class="intent" onclick="goContact()"><b>🤝</b><span><strong data-i="in_meet">Meet AlphaMarr</strong><br><small data-i="in_meet_s">At a trade show or by video call</small></span></a>
+    <a href="market/#inscription" class="intent sup"><b>🏭</b><span><strong data-i="in_sup">Are you a producer?</strong><br><small data-i="in_sup_s">List your products for free</small></span></a>
    </div>
   </div>
   <div class="hero-card">
-   <h3 data-i="glance"></h3>
-   <div class="stat"><span data-i="g_origin"></span><b>Nouadhibou · Nouakchott</b></div>
-   <div class="stat"><span data-i="g_fleet"></span><b data-i="g_fleet_v"></b></div>
-   <div class="stat"><span data-i="g_prod"></span><b data-i="g_prod_v"></b></div>
-   <div class="stat"><span data-i="g_trace"></span><b data-i="g_trace_v"></b></div>
-   <div class="stat"><span data-i="g_markets"></span><b data-i="g_markets_v"></b></div>
+   <h3 data-i="glance">At a glance</h3>
+   <div class="stat"><span data-i="g_origin">Based in</span><b>Nouadhibou · Nouakchott</b></div>
+   <div class="stat"><span data-i="g_fleet">Fleet</span><b data-i="g_fleet_v">Own purse-seine pirogues</b></div>
+   <div class="stat"><span data-i="g_prod">We supply</span><b data-i="g_prod_v">Seafood · Fishmeal · Fish oil</b></div>
+   <div class="stat"><span data-i="g_trace">Traceability</span><b data-i="g_trace_v">Boat → your port</b></div>
+   <div class="stat"><span data-i="g_markets">Markets</span><b data-i="g_markets_v">Europe · Asia · Africa</b></div>
   </div>
  </div>
 </section>
+<section class="trust"><div class="wrap"><span class="tl" data-i="agr_t">Approved operator — registered with</span><span class="tb" title="Société Mauritanienne de Commercialisation de Poissons"><img src="media/agr/smcp.png" alt="SMCP" width="46" height="46" loading="lazy">SMCP</span><span class="tb" title="Office National d'Inspection Sanitaire des Produits de la Pêche et de l'Aquaculture"><img src="media/agr/onispa.png" alt="ONISPA" width="46" height="46" loading="lazy">ONISPA</span><span class="tb" title="Agence Mauritanienne des Affaires Maritimes"><img src="media/agr/amam.png" alt="AMAM" width="46" height="46" loading="lazy">AMAM</span><span class="tb"><img src="media/agr/min.png" alt="" width="46" height="46" loading="lazy"><span data-i="agr_min">Ministry of Fisheries and Maritime &amp; Port Infrastructure</span></span></div></section>
+<section class="lots2" id="lotsrow"><div class="wrap"><h2 id="lrT"></h2><p id="lrP"></p><div class="lrow" id="lrRow"></div></div></section>
+
 
 <div class="strip"><div class="wrap">
- <span>🚤 <span data-i="s1"></span></span>
- <span>🌾 <span data-i="s2"></span></span>
- <span>🔎 <span data-i="s3"></span></span>
- <span>🚢 <span data-i="s4"></span></span>
+ <span>🚤 <span data-i="s1">Own pirogue fleet</span></span>
+ <span>🌾 <span data-i="s2">Fishmeal &amp; fish oil trading</span></span>
+ <span>🔎 <span data-i="s3">End-to-end traceability</span></span>
+ <span>🚢 <span data-i="s4">Export services from Mauritania</span></span>
 </div></div>
 
 <section class="supband" id="suppliers"><div class="wrap">
- <div class="sbtxt"><span class="sbtag">AlphaMarr Market</span><h2 data-i="sb_h"></h2><p data-i="sb_p"></p>
-  <ul><li data-i="sb_1"></li><li data-i="sb_2"></li><li data-i="sb_3"></li></ul></div>
- <div class="sbcta"><a href="market/#inscription" class="btn supbig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l1.5 5a3 3 0 0 1-5.5 1.7A3 3 0 0 1 12 12a3 3 0 0 1-4-1.3A3 3 0 0 1 2.5 9zM5 13.5V20h14v-6.5M9.5 20v-4h5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i="sb_cta"></span><i>→</i></a></div>
+ <div class="sbtxt"><span class="sbtag">AlphaMarr Market</span><h2 data-i="sb_h">Producers and plants: export with AlphaMarr</h2><p data-i="sb_p">Register your company, upload your lots with photos and sizes. We check them, then present them to our buyers in Europe, Africa and Asia.</p>
+  <ul><li data-i="sb_1">Free registration and listing</li><li data-i="sb_2">Every product checked and approved by AlphaMarr</li><li data-i="sb_3">Access to international buyers</li></ul></div>
+ <div class="sbcta"><a href="market/#inscription" class="btn supbig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l1.5 5a3 3 0 0 1-5.5 1.7A3 3 0 0 1 12 12a3 3 0 0 1-4-1.3A3 3 0 0 1 2.5 9zM5 13.5V20h14v-6.5M9.5 20v-4h5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i="sb_cta">Become a supplier</span><i>→</i></a></div>
 </div></section>
 
 <section id="about">
  <div class="wrap abgrid">
   <div class="abtxt">
-   <span class="tag" data-i="nav_about"></span>
-   <h2 data-i="ab_h2"></h2>
-   <p data-i="ab_p1"></p>
-   <p data-i="ab_p2"></p>
-   <p class="abmis"><b data-i="ab_mis_l"></b> <span data-i="ab_mis"></span></p>
+   <span class="tag" data-i="nav_about">About us</span>
+   <h2 data-i="ab_h2">A Mauritanian export company, anchored on the docks of Nouadhibou</h2>
+   <p data-i="ab_p1">AlphaMarr is a Mauritanian seafood export and trading company based in Nouadhibou and Nouakchott. We connect Mauritania's fishery resources with buyers in Europe, Asia and Africa.</p>
+   <p data-i="ab_p2">Our model combines our own fleet of purse-seine pirogues, which comes from Senegal every season, fishmeal and fish oil trading, and an export support service for companies that want to export from Mauritania — with full traceability between buyer and exporter through to delivery.</p>
+   <p class="abmis"><b data-i="ab_mis_l">Our mission:</b> <span data-i="ab_mis">to make buying Mauritanian seafood simple, transparent and safe.</span></p>
   </div>
   <div class="abvals">
-   <div class="abv"><span class="ic">🔍</span><h4 data-i="ab_v1"></h4><p data-i="ab_v1d"></p></div>
-   <div class="abv"><span class="ic">🧭</span><h4 data-i="ab_v2"></h4><p data-i="ab_v2d"></p></div>
-   <div class="abv"><span class="ic">🤝</span><h4 data-i="ab_v3"></h4><p data-i="ab_v3d"></p></div>
-   <div class="abv"><span class="ic">⚓</span><h4 data-i="ab_v4"></h4><p data-i="ab_v4d"></p></div>
+   <div class="abv"><span class="ic">🔍</span><h4 data-i="ab_v1">Transparency</h4><p data-i="ab_v1d">Prices, stock and documents shared clearly, with no surprises.</p></div>
+   <div class="abv"><span class="ic">🧭</span><h4 data-i="ab_v2">Traceability</h4><p data-i="ab_v2d">Every lot tracked from the boat to the port of destination.</p></div>
+   <div class="abv"><span class="ic">🤝</span><h4 data-i="ab_v3">Reliability</h4><p data-i="ab_v3d">Commitments kept on volumes, quality and lead times.</p></div>
+   <div class="abv"><span class="ic">⚓</span><h4 data-i="ab_v4">Proximity</h4><p data-i="ab_v4d">A team on the docks, close to the catch and the plants.</p></div>
   </div>
  </div>
 </section>
@@ -450,21 +459,21 @@ html[data-page=about] #about,html[data-page=stock] #stock,html[data-page=news] #
 <section id="services">
  <div class="wrap">
   <div class="head">
-   <span class="tag" data-i="nav_services"></span>
-   <h2 data-i="sv_h2"></h2>
-   <p data-i="sv_p"></p>
+   <span class="tag" data-i="nav_services">Services</span>
+   <h2 data-i="sv_h2">One partner for every step of your Mauritanian supply</h2>
+   <p data-i="sv_p">Whether you buy from us or from another exporter, AlphaMarr makes sourcing from Mauritania simple, transparent and secure.</p>
   </div>
   <div class="grid4 svc">
-   <div class="card"><div class="ico">🐟</div><h3 data-i="sv1t"></h3><p data-i="sv1"></p></div>
-   <div class="card"><div class="ico">🤝</div><h3 data-i="sv2t"></h3><p data-i="sv2"></p></div>
-   <div class="card"><div class="ico">🔎</div><h3 data-i="sv3t"></h3><p data-i="sv3"></p></div>
-   <div class="card"><div class="ico">🌾</div><h3 data-i="sv4t"></h3><p data-i="sv4"></p></div>
+   <div class="card"><div class="ico">🐟</div><h3 data-i="sv1t">Export &amp; trading</h3><p data-i="sv1">Frozen seafood selected for Asian and African markets, from our own catches and trusted local plants.</p></div>
+   <div class="card"><div class="ico">🤝</div><h3 data-i="sv2t">Export services</h3><p data-i="sv2">For any company exporting from Mauritania: sourcing, cold storage, inspection, customs, documents and shipping handled on the ground.</p></div>
+   <div class="card"><div class="ico">🔎</div><h3 data-i="sv3t">Traceability</h3><p data-i="sv3">We act as your eyes in Mauritania — linking buyer and exporter and following every stage until the final delivery.</p></div>
+   <div class="card"><div class="ico">🌾</div><h3 data-i="sv4t">Fishmeal &amp; fish oil</h3><p data-i="sv4">Trading of fishmeal and fish oil from plants in Nouakchott and Nouadhibou, with analysis certificates on request.</p></div>
   </div>
   <div class="trace">
-   <h3 data-i="tr_h"></h3>
+   <h3 data-i="tr_h">How our traceability works</h3>
    <ol class="tl">
-    <li><b>1</b><span data-i="tr1"></span></li><li><b>2</b><span data-i="tr2"></span></li><li><b>3</b><span data-i="tr3"></span></li>
-    <li><b>4</b><span data-i="tr4"></span></li><li><b>5</b><span data-i="tr5"></span></li><li><b>6</b><span data-i="tr6"></span></li>
+    <li><b>1</b><span data-i="tr1">Catch &amp; landing</span></li><li><b>2</b><span data-i="tr2">Processing &amp; freezing</span></li><li><b>3</b><span data-i="tr3">Cold storage &amp; QC</span></li>
+    <li><b>4</b><span data-i="tr4">Container loading</span></li><li><b>5</b><span data-i="tr5">Sailing &amp; documents</span></li><li><b>6</b><span data-i="tr6">Arrival at your port</span></li>
    </ol>
   </div>
  </div>
@@ -473,9 +482,9 @@ html[data-page=about] #about,html[data-page=stock] #stock,html[data-page=news] #
 <section id="products" class="alt">
  <div class="wrap">
   <div class="head">
-   <span class="tag" data-i="nav_products"></span>
-   <h2 data-i="p_h2"></h2>
-   <p data-i="p_p"></p>
+   <span class="tag" data-i="nav_products">Products</span>
+   <h2 data-i="p_h2">Our product range by market</h2>
+   <p data-i="p_p">Specifications, sizes and packing are adapted to each market. Ask us for current availability and prices.</p>
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="grid3" id="plist"></div>
@@ -485,9 +494,9 @@ html[data-page=about] #about,html[data-page=stock] #stock,html[data-page=news] #
 <section id="stock">
  <div class="wrap">
   <div class="head">
-   <span class="tag"><i class="dot"></i> <span data-i="st_tag"></span></span>
-   <h2 data-i="st_h2"></h2>
-   <p data-i="st_p"></p>
+   <span class="tag"><i class="dot"></i> <span data-i="st_tag">Live availability</span></span>
+   <h2 data-i="st_h2">What is available right now</h2>
+   <p data-i="st_p">This table is updated directly by our team. Check what is in stock today and ask for an offer in one click.</p>
   </div>
   <div class="sttype" id="stType"></div>
   <p class="stnote" id="stNote"></p>
@@ -497,54 +506,67 @@ html[data-page=about] #about,html[data-page=stock] #stock,html[data-page=news] #
   </div>
   <div class="stf"><input id="stQ" type="search" oninput="STQ=this.value;renderStock()" autocomplete="off"><select id="stS" onchange="STS=this.value;renderStock()"></select></div>
   <div class="tblw"><table class="stk">
-   <thead><tr><th data-i="c_prod"></th><th data-i="c_status"></th><th data-i="c_qty"></th><th data-i="c_sizes"></th><th data-i="c_pack"></th><th data-i="c_origin"></th><th></th></tr></thead>
+   <thead><tr><th data-i="c_prod">Product</th><th data-i="c_status">Status</th><th data-i="c_qty">Quantity</th><th data-i="c_sizes">Sizes</th><th data-i="c_pack">Packing</th><th data-i="c_origin">Origin</th><th></th></tr></thead>
    <tbody id="stBody"></tbody>
   </table></div>
-  <div class="lots" id="lotsWrap" hidden><h3 class="nh"><span>📸</span><span data-i="ph_title"></span></h3><p class="stnote" data-i="ph_sub"></p><div class="lotgrid" id="lots"></div></div>
+  <div class="lots" id="lotsWrap" hidden><h3 class="nh"><span>📸</span><span data-i="ph_title">Latest stock photos</span></h3><p class="stnote" data-i="ph_sub">Real photos of lots currently available — ask for any lot directly.</p><div class="lotgrid" id="lots"></div></div>
  </div>
 </section>
 
 <section id="rfq" class="alt">
  <div class="wrap">
   <div class="head">
-   <span class="tag" data-i="rq_tag"></span>
-   <h2 data-i="rq_h2"></h2>
-   <p data-i="rq_p"></p>
+   <span class="tag" data-i="rq_tag">Request a seafood</span>
+   <h2 data-i="rq_h2">Tell us what you are looking for</h2>
+   <p data-i="rq_p">Not in our stock list? Describe your requirement — species, size, volume, destination — and we source it from Mauritanian vessels, plants and partner exporters. Each request gets a reference number and a reply from our sales team.</p>
   </div>
   <form id="rform" class="rform" onsubmit="sendRfq(event)">
    <div class="rg">
-    <div><label data-i="rq_species"></label><select name="species" id="rqSp" required></select></div>
-    <div><label data-i="rq_size"></label><input name="size" placeholder="T3 · 1–2 kg · 300/500 g"></div>
-    <div><label data-i="rq_form"></label><select name="form" id="rqForm"></select></div>
-    <div><label data-i="rq_qty"></label><div class="qrow"><input name="qty" required inputmode="decimal"><select name="unit" id="rqUnit"></select></div></div>
-    <div><label data-i="rq_dest"></label><input name="dest" required></div>
-    <div><label data-i="rq_deliv"></label><input name="deliv" type="month"></div>
-    <div><label data-i="rq_inco"></label><select name="inco" id="rqInco"></select></div>
-    <div class="w2"><label data-i="rq_pack"></label><input name="pack"></div>
-    <div class="rsep" data-i="rq_you"></div>
-    <div><label data-i="f_company"></label><input name="company" required></div>
-    <div><label data-i="f_name"></label><input name="name" required></div>
+    <div><label data-i="rq_species">Species</label><select name="species" id="rqSp" required></select></div>
+    <div><label data-i="rq_size">Size / grade</label><input name="size" placeholder="T3 · 1–2 kg · 300/500 g"></div>
+    <div><label data-i="rq_form">Product form</label><select name="form" id="rqForm"></select></div>
+    <div><label data-i="rq_qty">Quantity</label><div class="qrow"><input name="qty" required inputmode="decimal"><select name="unit" id="rqUnit"></select></div></div>
+    <div><label data-i="rq_dest">Destination (country / port)</label><input name="dest" required></div>
+    <div><label data-i="rq_deliv">Delivery month</label><input name="deliv" type="month"></div>
+    <div><label data-i="rq_inco">Incoterm</label><select name="inco" id="rqInco"></select></div>
+    <div class="w2"><label data-i="rq_pack">Packing requirements</label><input name="pack"></div>
+    <div class="rsep" data-i="rq_you">Your company</div>
+    <div><label data-i="f_company">Company</label><input name="company" required></div>
+    <div><label data-i="f_name">Your name</label><input name="name" required></div>
     <div><label>Email</label><input name="email" type="email" required></div>
-    <div><label data-i="rq_phone"></label><input name="phone" type="tel" dir="ltr"></div>
-    <div class="w2"><label data-i="rq_notes"></label><textarea name="notes"></textarea></div>
+    <div><label data-i="rq_phone">Phone</label><input name="phone" type="tel" dir="ltr"></div>
+    <div class="w2"><label data-i="rq_notes">Notes (quality, certificates, target price…)</label><textarea name="notes"></textarea></div>
    </div>
-   <div class="rbtn"><button class="btn" type="submit" data-i="rq_send"></button><small data-i="rq_hint"></small></div>
+   <div class="rbtn"><button class="btn" type="submit" data-i="rq_send">Send my request</button><small data-i="rq_hint">No commitment — we reply with availability and an offer.</small></div>
    <div class="rok" id="rqOk" hidden></div>
   </form>
  </div>
 </section>
 
+<section id="film" class="film">
+ <div class="wrap">
+  <div>
+   <span class="tag" data-i="vd_tag">AlphaMarr in 35 seconds</span>
+   <h2 data-i="vd_h2">From the boat to your port</h2>
+   <p data-i="vd_p">Our fleet, our products, cold storage and container loading — in pictures, from Nouadhibou.</p>
+   <a href="#rfq" class="vcta"><span data-i="quote">Request a quote</span> →</a>
+  </div>
+  <div class="vbox">
+   <video id="amVid" muted loop playsinline preload="none" poster="video-poster.jpg" onclick="amVidTap(this)"><source src="alphamarr-video.mp4" type="video/mp4"></video><div class="pvplay"><i></i></div>
+  </div>
+ </div>
+</section>
 <section id="fleet" class="fleet">
  <div class="wrap fgrid">
   <div>
-   <span class="tag" data-i="nav_fleet"></span>
-   <h2 data-i="fl_h2"></h2>
-   <p data-i="fl_p"></p>
+   <span class="tag" data-i="nav_fleet">Our fleet</span>
+   <h2 data-i="fl_h2">Our own pirogue fleet</h2>
+   <p data-i="fl_p">Every season, our purse-seine pirogues come from Senegal to fish off the Mauritanian coast. Owning our fleet means we control supply, freshness and volumes from the very first step.</p>
    <ul class="fl">
-    <li data-i="fl1"></li><li data-i="fl2"></li><li data-i="fl3"></li>
+    <li data-i="fl1">Purse-seine (senne tournante) pirogues, operating every year</li><li data-i="fl2">Direct supply of small pelagics: sardinella, horse mackerel, mackerel</li><li data-i="fl3">Fish landed and frozen quickly for maximum freshness</li>
    </ul>
   </div>
-  <div class="fmedia" id="fleetMedia"><div class="ph"><b>🚤</b><span data-i="fl_ph"></span></div></div>
+  <div class="fmedia" id="fleetMedia"><div class="ph"><b>🚤</b><span data-i="fl_ph">Fleet photo coming soon</span></div></div>
  </div>
 </section>
 
@@ -553,24 +575,24 @@ html[data-page=about] #about,html[data-page=stock] #stock,html[data-page=news] #
 <section id="why">
  <div class="wrap">
   <div class="head">
-   <span class="tag" data-i="nav_why"></span>
-   <h2 data-i="w_h2"></h2>
+   <span class="tag" data-i="nav_why">Why us</span>
+   <h2 data-i="w_h2">Why importers choose AlphaMarr</h2>
   </div>
   <div class="grid4">
-   <div class="card"><div class="ico">⚓</div><h3 data-i="w1t"></h3><p data-i="w1"></p></div>
-   <div class="card"><div class="ico">❄️</div><h3 data-i="w2t"></h3><p data-i="w2"></p></div>
-   <div class="card"><div class="ico">📸</div><h3 data-i="w3t"></h3><p data-i="w3"></p></div>
-   <div class="card"><div class="ico">📄</div><h3 data-i="w4t"></h3><p data-i="w4"></p></div>
+   <div class="card"><div class="ico">⚓</div><h3 data-i="w1t">At the source</h3><p data-i="w1">Based in Mauritania’s main fishing port, close to landings and cold stores.</p></div>
+   <div class="card"><div class="ico">❄️</div><h3 data-i="w2t">Cold chain</h3><p data-i="w2">Frozen and stored at −18 °C, loaded in temperature-monitored reefers.</p></div>
+   <div class="card"><div class="ico">📸</div><h3 data-i="w3t">Transparent QC</h3><p data-i="w3">Dated photos and videos of your actual cartons before loading.</p></div>
+   <div class="card"><div class="ico">📄</div><h3 data-i="w4t">Export paperwork</h3><p data-i="w4">Health certificate, certificate of origin, packing list and B/L handled for you.</p></div>
   </div>
   <div class="head" style="margin-top:72px">
-   <span class="tag" data-i="how_tag"></span>
-   <h2 data-i="how_h2"></h2>
+   <span class="tag" data-i="how_tag">How we work</span>
+   <h2 data-i="how_h2">From enquiry to delivery in four steps</h2>
   </div>
   <div class="grid4">
-   <div class="card"><div class="n">01</div><h3 data-i="h1t"></h3><p data-i="h1"></p></div>
-   <div class="card"><div class="n">02</div><h3 data-i="h2t"></h3><p data-i="h2"></p></div>
-   <div class="card"><div class="n">03</div><h3 data-i="h3t"></h3><p data-i="h3"></p></div>
-   <div class="card"><div class="n">04</div><h3 data-i="h4t"></h3><p data-i="h4"></p></div>
+   <div class="card"><div class="n">01</div><h3 data-i="h1t">Enquiry</h3><p data-i="h1">Tell us the species, size, quantity and destination port.</p></div>
+   <div class="card"><div class="n">02</div><h3 data-i="h2t">Offer</h3><p data-i="h2">We send a price offer (FOB or CFR) with specifications and photos.</p></div>
+   <div class="card"><div class="n">03</div><h3 data-i="h3t">Inspection</h3><p data-i="h3">Goods are checked and photographed; loading is documented.</p></div>
+   <div class="card"><div class="n">04</div><h3 data-i="h4t">Shipment</h3><p data-i="h4">The container sails and full export documents are sent to you.</p></div>
   </div>
  </div>
 </section>
@@ -578,8 +600,8 @@ html[data-page=about] #about,html[data-page=stock] #stock,html[data-page=news] #
 <section id="markets" class="alt">
  <div class="wrap">
   <div class="head">
-   <span class="tag" data-i="nav_markets"></span>
-   <h2 data-i="m_h2"></h2>
+   <span class="tag" data-i="nav_markets">Markets</span>
+   <h2 data-i="m_h2">Serving importers in Europe, Asia and Africa</h2>
   </div>
   <div class="markets" id="mlist"></div>
  </div>
@@ -588,17 +610,17 @@ html[data-page=about] #about,html[data-page=stock] #stock,html[data-page=news] #
 <section id="news">
  <div class="wrap">
   <div class="head">
-   <span class="tag" data-i="n_tag"></span>
-   <h2 data-i="n_h2"></h2>
-   <p data-i="n_p"></p>
+   <span class="tag" data-i="n_tag">Industry watch</span>
+   <h2 data-i="n_h2">Seafood news &amp; upcoming trade shows</h2>
+   <p data-i="n_p">The latest from the fishing and seafood industry — markets, prices, regulations — and the major expos where you can meet us.</p>
   </div>
   <div class="ngrid">
    <div class="ncol">
-    <h3 class="nh"><span>📅</span><span data-i="ev_title"></span></h3>
+    <h3 class="nh"><span>📅</span><span data-i="ev_title">Upcoming trade shows</span></h3>
     <div id="evlist" class="evlist"></div>
    </div>
    <div class="ncol">
-    <h3 class="nh"><span>📰</span><span data-i="news_title"></span><small id="nupd"></small></h3>
+    <h3 class="nh"><span>📰</span><span data-i="news_title">Latest industry news</span><small id="nupd"></small></h3>
     <div class="ntabs" id="ntabs"></div><div id="nlist" class="nlist"></div>
    </div>
   </div>
@@ -610,17 +632,17 @@ html[data-page=about] #about,html[data-page=stock] #stock,html[data-page=news] #
   <div class="ftbrand" id="ftcontact">
    <a href="#top" class="ftlogo" aria-label="AlphaMarr"><svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 16c-3 14-8 32-22 32C12 48 8 40 8 32s5-16 14-16c12 0 16 18 26 32" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M22 29l4 4-4 4-4-4z" fill="#4fb3e8"/><path d="M52 6l6 6-6 6-6-6z" fill="#4fb3e8"/></svg><span><span class="a">alpha</span>marr</span></a>
    <div class="ftsoc"><a class="js-li" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><use href="#i-li"/></svg></a><a class="js-wa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a><a class="js-mailic" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 6l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a></div>
-   <address>AlphaMarr SARL<br><span data-i="addr"></span><br><span data-i="mr"></span><br><br><span dir="ltr"><svg class="ftic" viewBox="0 0 24 24" role="img" aria-label="Email"><path d="M3 5h18v14H3z"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><a class="js-mail"></a></span><br><a href="tel:+22245749314" dir="ltr"><svg class="ftic" viewBox="0 0 24 24" role="img" aria-label="Tel"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+222 45 74 93 14</a><br><span dir="ltr"><svg class="ftic" viewBox="0 0 24 24" role="img" aria-label="Fax"><path d="M7 9V3h8l2 2v4"/><path d="M4 9h16v10H4z"/><path d="M7 13h6M7 16h4"/><path d="M16 13h1M16 16h1"/></svg>+222 49 82 38 30</span></address>
+   <address>AlphaMarr SARL<br><span data-i="addr">Nouadhibou Industrial Zone</span><br><span data-i="mr">Mauritania</span><br><br><span dir="ltr"><svg class="ftic" viewBox="0 0 24 24" role="img" aria-label="Email"><path d="M3 5h18v14H3z"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><a class="js-mail"></a></span><br><a href="tel:+22245749314" dir="ltr"><svg class="ftic" viewBox="0 0 24 24" role="img" aria-label="Tel"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+222 45 74 93 14</a><br><span dir="ltr"><svg class="ftic" viewBox="0 0 24 24" role="img" aria-label="Fax"><path d="M7 9V3h8l2 2v4"/><path d="M4 9h16v10H4z"/><path d="M7 13h6M7 16h4"/><path d="M16 13h1M16 16h1"/></svg>+222 49 82 38 30</span></address>
   </div>
   <div class="ftcols">
-   <div><h4 data-i="ft_company"></h4><a href="#about" data-i="nav_about"></a><a href="#services" data-i="ft_trace"></a><a href="#fleet" data-i="nav_fleet"></a><a href="#markets" data-i="nav_markets"></a></div>
-   <div><h4 data-i="ft_act"></h4><a href="#services" data-i="sv1t"></a><a href="#services" data-i="sv4t"></a><a href="#services" data-i="sv2t"></a><a href="#products" data-i="nav_products"></a></div>
-   <div><h4 data-i="ft_buyers"></h4><a href="#stock" data-i="nav_stock"></a><a href="#rfq" data-i="rq_tag"></a><a href="#news" data-i="nav_news"></a></div>
-   <div><h4 data-i="ft_contact"></h4><a class="js-mail" data-i="ft_email"></a><a href="#ftcontact" onclick="goContact()" data-i="ev_book"></a><a href="#rfq" data-i="quote"></a></div>
+   <div><h4 data-i="ft_company">Company</h4><a href="#about" data-i="nav_about">About us</a><a href="#services" data-i="ft_trace">Traceability &amp; food safety</a><a href="#fleet" data-i="nav_fleet">Our fleet</a><a href="#markets" data-i="nav_markets">Markets</a></div>
+   <div><h4 data-i="ft_act">Activities</h4><a href="#services" data-i="sv1t">Export &amp; trading</a><a href="#services" data-i="sv4t">Fishmeal &amp; fish oil</a><a href="#services" data-i="sv2t">Export services</a><a href="#products" data-i="nav_products">Products</a></div>
+   <div><h4 data-i="ft_buyers">For buyers</h4><a href="#stock" data-i="nav_stock">Live stock</a><a href="#rfq" data-i="rq_tag">Request a seafood</a><a href="#news" data-i="nav_news">News</a></div>
+   <div><h4 data-i="ft_contact">Contact</h4><a class="js-mail" data-i="ft_email">Email us</a><a href="#ftcontact" onclick="goContact()" data-i="ev_book">Book a meeting</a><a href="#rfq" data-i="quote">Request a quote</a></div>
   </div>
  </div>
- <div class="ftagr"><div class="wrap"><span class="agl" data-i="agr_t"></span><span class="agb agl2" title="Société Mauritanienne de Commercialisation de Poissons"><img src="media/agr/smcp.png" alt="SMCP" width="34" height="34" loading="lazy">SMCP</span><span class="agb agl2" title="Office National d'Inspection Sanitaire des Produits de la Pêche et de l'Aquaculture"><img src="media/agr/onispa.png" alt="ONISPA" width="34" height="34" loading="lazy">ONISPA</span><span class="agb agl2" title="Agence Mauritanienne des Affaires Maritimes"><img src="media/agr/amam.png" alt="AMAM" width="34" height="34" loading="lazy">AMAM</span><span class="agb agl2"><img src="media/agr/min.png" alt="" width="34" height="34" loading="lazy"><span data-i="agr_min"></span></span></div></div>
- <div class="ftbot"><div class="wrap"><span>© <span id="yr"></span> AlphaMarr SARL · <span data-i="ft_rights"></span></span><span><span data-i="rc_l"></span> : <span dir="ltr">114439/GU/35448/4629</span> · <span data-i="nif_l"></span> : <span dir="ltr">01201011</span></span></div></div>
+ <div class="ftagr"><div class="wrap"><span class="agl" data-i="agr_t">Approved operator — registered with</span><span class="agb agl2" title="Société Mauritanienne de Commercialisation de Poissons"><img src="media/agr/smcp.png" alt="SMCP" width="34" height="34" loading="lazy">SMCP</span><span class="agb agl2" title="Office National d'Inspection Sanitaire des Produits de la Pêche et de l'Aquaculture"><img src="media/agr/onispa.png" alt="ONISPA" width="34" height="34" loading="lazy">ONISPA</span><span class="agb agl2" title="Agence Mauritanienne des Affaires Maritimes"><img src="media/agr/amam.png" alt="AMAM" width="34" height="34" loading="lazy">AMAM</span><span class="agb agl2"><img src="media/agr/min.png" alt="" width="34" height="34" loading="lazy"><span data-i="agr_min">Ministry of Fisheries and Maritime &amp; Port Infrastructure</span></span></div></div>
+ <div class="ftbot"><div class="wrap"><span>© <span id="yr"></span> AlphaMarr SARL · <span data-i="ft_rights">All rights reserved</span></span><span><span data-i="rc_l">Trade Reg. No.</span> : <span dir="ltr">114439/GU/35448/4629</span> · <span data-i="nif_l">Tax ID (NIF)</span> : <span dir="ltr">01201011</span></span></div></div>
 </footer>
 
 <div class="fab">
@@ -630,10 +652,10 @@ html[data-page=about] #about,html[data-page=stock] #stock,html[data-page=news] #
 <div class="modal" id="wcModal" onclick="if(event.target===this)this.classList.remove('on')">
  <div class="box">
   <h3>WeChat</h3>
-  <p data-i="wc_p"></p>
+  <p data-i="wc_p">Scan the QR code or add our WeChat ID:</p>
   <img id="wcQr" alt="WeChat QR" style="display:none">
   <div class="id" id="wcId"></div>
-  <button class="btn wc" onclick="copyWc()" data-i="copy"></button>
+  <button class="btn wc" onclick="copyWc()" data-i="copy">Copy ID</button>
  </div>
 </div>
 
@@ -1167,7 +1189,7 @@ async function loadStock(){
   STOCK_TIME=last;STOCK_LIVE=true}catch(e){STOCK_LIVE=false}
  applyForce();render();checkPassUrl()}
 const HIDE_TRADING=['croaker'];
-const FORCE={cuttlefish:{status:'available',sizes:'50/100 – 400/600',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-12-07',photos:['https://alphamarr.com/media/cuttlefish/cuttlefish-1.jpg','https://alphamarr.com/media/cuttlefish/cuttlefish-2.jpg','https://alphamarr.com/media/cuttlefish/cuttlefish-3.jpg']},octopus:{status:'available',sizes:'T1 · T2 · T3 · T4 · T5 · T6 · T7',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-11-27',photos:['https://alphamarr.com/media/octopus/octopus-1.jpg','https://alphamarr.com/media/octopus/octopus-2.jpg','https://alphamarr.com/media/octopus/octopus-3.jpg']},mullet:{status:'available',sizes:'L (~700 g/pc)',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-11-29',photos:['https://alphamarr.com/media/mullet/mullet-1.jpg','https://alphamarr.com/media/mullet/mullet-2.jpg']},mackerel:{status:'available',sizes:'L (300–500 g)',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-12-05',photos:['https://alphamarr.com/media/mackerel/mackerel-1.jpg','https://alphamarr.com/media/mackerel/mackerel-2.jpg','https://alphamarr.com/media/mackerel/mackerel-3.jpg']},horse:{status:'sold_out',sizes:'White & black horse mackerel',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-11-29',photos:['https://alphamarr.com/media/horse/horse-1.jpg','https://alphamarr.com/media/horse/horse-2.jpg','https://alphamarr.com/media/horse/horse-3.jpg']},sardinella:{status:'available',sizes:'Sardinella aurita (Obo)',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-11-16'},lichia:{status:'sold_out',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-11-29',photos:['https://alphamarr.com/media/lichia/lichia-1.jpg','https://alphamarr.com/media/lichia/lichia-2.jpg']},croaker:{status:'on_order',updated:'2026-10-31'},sole:{status:'available',sizes:'Sole Rubio · Sole Lengua · Sole Tiger',packing:'IQF / Block',origin:'Nouadhibou',type:'stock',updated:'2026-10-18',photos:['https://alphamarr.com/media/sole/sole-1.jpg','https://alphamarr.com/media/sole/sole-2.jpg','https://alphamarr.com/media/sole/sole-3.jpg']},fishmeal:{status:'available',qty:'500',sizes:'Protein 63–66% (avg 64.8%)',packing:'Bags',origin:'Nouadhibou',type:'stock',updated:'2026-12-03'},fishoil:{status:'available',qty:'200',sizes:'Crude fish oil · FFA 3.70%',packing:'Flexitank',origin:'Nouadhibou',type:'stock',updated:'2026-12-03'}};
+const FORCE={cuttlefish:{status:'available',sizes:'50/100 – 400/600',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-12-07',photos:['https://alphamarr.com/media/cuttlefish/cuttlefish-1.jpg','https://alphamarr.com/media/cuttlefish/cuttlefish-2.jpg','https://alphamarr.com/media/cuttlefish/cuttlefish-3.jpg']},octopus:{status:'available',sizes:'T1 · T2 · T3 · T4 · T5 · T6 · T7',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-11-27',photos:['https://alphamarr.com/media/octopus/octopus-1.jpg','https://alphamarr.com/media/octopus/octopus-2.jpg','https://alphamarr.com/media/octopus/octopus-3.jpg']},mullet:{status:'available',sizes:'L (~700 g/pc)',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-11-29',photos:['https://alphamarr.com/media/mullet/mullet-1.jpg','https://alphamarr.com/media/mullet/mullet-2.jpg']},mackerel:{status:'available',sizes:'L (300–500 g)',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-12-05',photos:['https://alphamarr.com/media/mackerel/mackerel-1.jpg','https://alphamarr.com/media/mackerel/mackerel-2.jpg','https://alphamarr.com/media/mackerel/mackerel-3.jpg']},horse:{status:'available',sizes:'White horse mackerel L',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-12-12',photos:['https://alphamarr.com/media/horse/horse-1.jpg','https://alphamarr.com/media/horse/horse-2.jpg','https://alphamarr.com/media/horse/horse-3.jpg']},sardinella:{status:'available',sizes:'Sardinella aurita (Obo)',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-11-16'},lichia:{status:'sold_out',packing:'Cartons',origin:'Nouadhibou',type:'stock',updated:'2026-11-29',photos:['https://alphamarr.com/media/lichia/lichia-1.jpg','https://alphamarr.com/media/lichia/lichia-2.jpg']},croaker:{status:'on_order',updated:'2026-10-31'},sole:{status:'available',sizes:'Sole Rubio · Sole Lengua · Sole Tiger',packing:'IQF / Block',origin:'Nouadhibou',type:'stock',updated:'2026-10-18',photos:['https://alphamarr.com/media/sole/sole-1.jpg','https://alphamarr.com/media/sole/sole-2.jpg','https://alphamarr.com/media/sole/sole-3.jpg']},fishmeal:{status:'available',qty:'500',sizes:'Protein 63–66% (avg 64.8%)',packing:'Bags',origin:'Nouadhibou',type:'stock',updated:'2026-12-03'},fishoil:{status:'available',qty:'200',sizes:'Crude fish oil · FFA 3.70%',packing:'Flexitank',origin:'Nouadhibou',type:'stock',updated:'2026-12-03'}};
 function applyForce(){for(const k in FORCE){const f=FORCE[k],s=STOCK[k];if(!s||!s.updated||s.updated<f.updated){STOCK[k]=Object.assign({id:k,photos:[]},s||{},f);const ri=STOCK_ROWS.indexOf(s);if(ri>=0)STOCK_ROWS[ri]=STOCK[k];else STOCK_ROWS.push(STOCK[k])}if(!STOCK_TIME||f.updated>STOCK_TIME)STOCK_TIME=f.updated}}
 const stOf=p=>(STOCK[p.id]&&STOCK[p.id].status)||p.status||'on_order';
 // Photos from the Sheet "photo" column: Google Drive share links or direct image URLs (several separated by space/comma)
@@ -1392,5 +1414,26 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 var map={home:'/',about:'/about.html',stock:'/stock.html',news:'/news.html',contact:'/contact.html'};
 document.querySelectorAll('#menu a').forEach(function(a){if(a.getAttribute('href')===map[PG])a.classList.add('cur')});
 })();</script>
+
+<script>
+{
+function amVidTap(v){const b=v.parentNode;if(v.paused){v.play();b.classList.add('on')}else{v.pause();b.classList.remove('on')}}
+window.amVidTap=amVidTap;
+const LX={en:['Our latest lots, photographed in Nouadhibou','Real photos of our cartons, taken by our team. Tap a photo to see the whole lot.','Stock updated'],
+ fr:['Nos derniers lots, photographiés à Nouadhibou','Photos réelles de nos cartons, prises par notre équipe. Touchez une photo pour voir tout le lot.','Stock mis à jour le'],
+ es:['Nuestros últimos lotes, fotografiados en Nouadhibou','Fotos reales de nuestras cajas, tomadas por nuestro equipo. Toque una foto para ver el lote completo.','Stock actualizado el'],
+ zh:['我们最新的货批，摄于努瓦迪布','由我们团队拍摄的真实纸箱照片。点击照片查看整批货。','库存更新于'],
+ ar:['أحدث دفعاتنا، مصوّرة في نواذيبو','صور حقيقية لكراتيننا التقطها فريقنا. اضغط على صورة لرؤية الدفعة كاملة.','آخر تحديث للمخزون'],
+ ru:['Наши последние партии, снятые в Нуадибу','Реальные фото наших коробок, сделанные нашей командой. Нажмите на фото, чтобы увидеть всю партию.','Склад обновлён'],
+ tr:['Nouadhibou\'da fotoğraflanan son partilerimiz','Ekibimizin çektiği kolilerimizin gerçek fotoğrafları. Tüm partiyi görmek için bir fotoğrafa dokunun.','Stok güncellendi']};
+function lotsRow(){const r=document.getElementById('lrRow');if(!r||typeof FORCE==='undefined')return;const x=LX[L]||LX.en;
+ document.getElementById('lrT').textContent=x[0];document.getElementById('lrP').textContent=x[1];
+ const ids=Object.keys(FORCE).filter(k=>FORCE[k].photos&&FORCE[k].photos.length&&FORCE[k].status!=='sold_out').sort((a,b)=>String(FORCE[b].updated).localeCompare(String(FORCE[a].updated)));
+ r.innerHTML=ids.map(k=>{const p=PRODUCTS.find(q=>q.id===k);const nm=p?(p.name[L]||p.name.en):k;
+  return `<button class="lcard" type="button" onclick="openLotId('${k}')"><img src="${esc(FORCE[k].photos[0])}" alt="${esc(nm)}" loading="lazy"><span><b>${esc(nm)}</b><small>${x[2]} ${esc(FORCE[k].updated)}</small></span></button>`}).join('')}
+const r0=window.render;if(typeof r0==='function'){window.render=function(){r0.apply(this,arguments);try{lotsRow()}catch(e){}}}
+try{lotsRow()}catch(e){}
+}
+</script>
 </body>
 </html>
