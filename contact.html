@@ -742,7 +742,7 @@ const PRODUCTS = [
   name:{en:'Grey mullet',fr:'Mulet gris',es:'Lisa / Mújol',zh:'鲻鱼'},
   desc:{en:'Firm white flesh, whole round in several size grades.',fr:'Chair blanche et ferme, entier en plusieurs calibres.',es:'Carne blanca y firme, entero en varios calibres.',zh:'肉质洁白紧实，整条，多种规格。'},
   chips:{en:['Whole round','Block frozen'],fr:['Entier','Bloc'],es:['Entero','Bloque'],zh:['整条','块冻']}},
- {id:'lichia',markets:['africa','europe'],status:'available',img:'lichia-card.webp',latin:'Lichia amia',color:['#7f97a3','#e3ebef'],
+ {id:'lichia',markets:['africa','europe'],status:'available',img:'lichia-card.webp?v=2',latin:'Lichia amia',color:['#7f97a3','#e3ebef'],
   name:{en:'Leerfish (Lichia)',fr:'Liche',es:'Palometa (Lichia)',zh:'Lichia'},
   desc:{en:'Lichia from Mauritania, whole round, frozen and packed in cartons for export.',fr:'Liche de Mauritanie, entière, congelée et conditionnée en cartons pour l\u2019export.',es:'Lichia de Mauritania, entera, congelada y envasada en cajas para exportación.',zh:'毛里塔尼亚 Lichia，整条冷冻，纸箱包装出口。'},
   chips:{en:['Whole round','Frozen'],fr:['Entier','Congelé'],es:['Entero','Congelado'],zh:['整条','冷冻']}},
@@ -1308,7 +1308,7 @@ function render(){
  $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
  $('#tabs').innerHTML=['all','europe','asia','africa','fresh','meal'].map(x=>`<button class="${TAB===x?'on':''}" onclick="setTab('${x}')">${t('tab_'+x)}</button>`).join('');
  $('#plist').innerHTML=PRODUCTS.filter(p=>TAB==='all'||p.markets.includes(TAB)).map(p=>`<div class="card">
-  <div class="pimg">${(()=>{const s=STOCK[p.id];if(s&&s.photos&&s.photos.length&&s.status!=='sold_out')return `<img src="${esc(s.photos[0])}" alt="${p.name[L]||p.name.en}" loading="lazy" referrerpolicy="no-referrer" class="rph" onclick="openLotId('${p.id}')"><span class="recent">📷 ${t('ph_recent')}${s.updated?' · '+esc(s.updated):''}</span>`;return p.img?`<img src="${p.img}" alt="${p.name[L]||p.name.en}" loading="lazy"${p.id==='fishmeal'?' title="Photo: Phu Thinh Co / Wikimedia Commons (CC BY-SA)"':p.id==='lichia'?' title="Photo: Bernard Dupont / Wikimedia Commons (CC BY-SA 2.0)"':''}>`:(p.icon?`<span class="emo">${p.icon}</span>`:fishSvg(p.color[0],p.color[1]))})()}</div>
+  <div class="pimg">${(()=>{const s=STOCK[p.id];if(s&&s.photos&&s.photos.length&&s.status!=='sold_out')return `<img src="${esc(s.photos[0])}" alt="${p.name[L]||p.name.en}" loading="lazy" referrerpolicy="no-referrer" class="rph" onclick="openLotId('${p.id}')"><span class="recent">📷 ${t('ph_recent')}${s.updated?' · '+esc(s.updated):''}</span>`;return p.img?`<img src="${p.img}" alt="${p.name[L]||p.name.en}" loading="lazy"${p.id==='fishmeal'?' title="Photo: Phu Thinh Co / Wikimedia Commons (CC BY-SA)"':''}>`:(p.icon?`<span class="emo">${p.icon}</span>`:fishSvg(p.color[0],p.color[1]))})()}</div>
   ${(()=>{const st=stOf(p);return `<span class="badge ${st==='available'?'av':st==='sold_out'?'sold_out':'ss'}">${t(st)}</span>`})()}
   <h3><a class="plink" href="${L}/${p.id}.html">${p.name[L]||p.name.en}</a></h3><div class="latin">${p.latin}</div>
   <p>${p.desc[L]||p.desc.en}</p>${STOCK[p.id]&&STOCK[p.id].qty&&stOf(p)!=='sold_out'?`<div class="qty">● ${isNaN(STOCK[p.id].qty)?STOCK[p.id].qty:STOCK[p.id].qty+' '+t('tons')}${STOCK[p.id].sizes?' · '+STOCK[p.id].sizes:''}</div>`:''}
