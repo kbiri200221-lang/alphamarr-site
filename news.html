@@ -1287,7 +1287,7 @@ async function sendRfq(e){
  const subj=MEET?ref+' – Meeting request – '+g('company'):ref+' – '+sp+' – '+g('qty')+' '+E('u_'+g('unit'))+' – '+g('dest');
  if(CONFIG.formsubmit){
   const btn=$('#rform').querySelector('[type=submit]');if(btn)btn.disabled=true;ok.textContent='⏳ '+ref;ok.hidden=false;
-  const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),60000);
+  const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),90000);
   try{const r=await fetch(CONFIG.formsubmit,{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:subj,_replyto:g('email'),_template:'box',_captcha:'false',Reference:ref,Species:sp,Size:g('size'),Form:E('fm_'+g('form')),Quantity:g('qty')+' '+E('u_'+g('unit')),Destination:g('dest'),Delivery:g('deliv'),Incoterm:g('inco'),Packing:g('pack'),Company:g('company'),Name:g('name'),email:g('email'),Phone:g('phone'),Notes:g('notes'),Language:L})});
    const j=await r.json().catch(()=>({}));
    clearTimeout(tm);if(btn)btn.disabled=false;
