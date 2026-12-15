@@ -252,10 +252,11 @@ table.stk{width:100%;border-collapse:collapse;font-size:15px;min-width:720px}
 .stk tr:last-child td{border:0}
 .stk td b{display:block}.stk td small{color:var(--muted);font-style:italic}
 .st{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.st.available{background:#e3f7ea;color:#157a3b}.st.on_order,.st.season{background:#fff3dc;color:#9a6200}.st.sold_out{background:#fde8e8;color:#b42318}
+.st.available{background:#e3f7ea;color:#157a3b}.st.on_order,.st.season{background:#e6eeff;color:#1d4ed8}.st.sold_out{background:#fde8e8;color:#b42318}
 .stk a.ask{font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;background:var(--wa);color:#fff;white-space:nowrap}
 .stk a.ask.m{background:var(--sky-d)}
 .badge.sold_out{background:#fde8e8;color:#b42318}
+.pimg .stb{position:absolute;top:10px;inset-inline-start:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1;padding:5px 10px 5px 8px;border-radius:999px;color:#fff;box-shadow:0 2px 8px rgba(11,26,43,.25);pointer-events:none}.pimg .stb::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}.pimg .stb.available{background:#16a34a}.pimg .stb.on_order{background:#2563eb}.pimg .stb.sold_out{background:#dc2626}
 .qty{font-size:13px;color:var(--sea);font-weight:600;margin-top:8px}
 .sttype{display:inline-flex;background:#eef2f6;border-radius:14px;padding:5px;gap:4px;margin:-12px 0 10px}
 .sttype button{border:0;background:transparent;padding:12px 22px;border-radius:10px;font:700 15px Inter,"Noto Sans SC",sans-serif;cursor:pointer;color:var(--muted)}
@@ -1308,8 +1309,7 @@ function render(){
  $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
  $('#tabs').innerHTML=['all','europe','asia','africa','fresh','meal'].map(x=>`<button class="${TAB===x?'on':''}" onclick="setTab('${x}')">${t('tab_'+x)}</button>`).join('');
  $('#plist').innerHTML=PRODUCTS.filter(p=>TAB==='all'||p.markets.includes(TAB)).map(p=>`<div class="card">
-  <div class="pimg">${(()=>{const s=STOCK[p.id];if(s&&s.photos&&s.photos.length&&s.status!=='sold_out')return `<img src="${esc(s.photos[0])}" alt="${p.name[L]||p.name.en}" loading="lazy" referrerpolicy="no-referrer" class="rph" onclick="openLotId('${p.id}')"><span class="recent">📷 ${t('ph_recent')}${s.updated?' · '+esc(s.updated):''}</span>`;return p.img?`<img src="${p.img}" alt="${p.name[L]||p.name.en}" loading="lazy"${p.id==='fishmeal'?' title="Photo: Phu Thinh Co / Wikimedia Commons (CC BY-SA)"':''}>`:(p.icon?`<span class="emo">${p.icon}</span>`:fishSvg(p.color[0],p.color[1]))})()}</div>
-  ${(()=>{const st=stOf(p);return `<span class="badge ${st==='available'?'av':st==='sold_out'?'sold_out':'ss'}">${t(st)}</span>`})()}
+  <div class="pimg">${(()=>{const s=STOCK[p.id];if(s&&s.photos&&s.photos.length&&s.status!=='sold_out')return `<img src="${esc(s.photos[0])}" alt="${p.name[L]||p.name.en}" loading="lazy" referrerpolicy="no-referrer" class="rph" onclick="openLotId('${p.id}')"><span class="recent">📷 ${t('ph_recent')}${s.updated?' · '+esc(s.updated):''}</span>`;return p.img?`<img src="${p.img}" alt="${p.name[L]||p.name.en}" loading="lazy"${p.id==='fishmeal'?' title="Photo: Phu Thinh Co / Wikimedia Commons (CC BY-SA)"':''}>`:(p.icon?`<span class="emo">${p.icon}</span>`:fishSvg(p.color[0],p.color[1]))})()}${(()=>{const st=stOf(p);const c=st==='available'?'available':st==='sold_out'?'sold_out':'on_order';return `<span class="stb ${c}">${t(st)}</span>`})()}</div>
   <h3><a class="plink" href="${L}/${p.id}.html">${p.name[L]||p.name.en}</a></h3><div class="latin">${p.latin}</div>
   <p>${p.desc[L]||p.desc.en}</p>${STOCK[p.id]&&STOCK[p.id].qty&&stOf(p)!=='sold_out'?`<div class="qty">● ${isNaN(STOCK[p.id].qty)?STOCK[p.id].qty:STOCK[p.id].qty+' '+t('tons')}${STOCK[p.id].sizes?' · '+STOCK[p.id].sizes:''}</div>`:''}
   <div class="chips">${(p.chips[L]||p.chips.en).map(c=>`<span class="chip">${c}</span>`).join('')}</div>
