@@ -319,7 +319,7 @@ table.stk{width:100%;border-collapse:collapse;font-size:15px;min-width:720px}
 .supbtn svg,.supbig svg{width:18px;height:18px}
 .supbtn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(251,133,0,.6);background:linear-gradient(135deg,#ffc933,#ff9500)}
 @keyframes supglow{0%,100%{box-shadow:0 4px 14px rgba(251,133,0,.4)}50%{box-shadow:0 4px 24px rgba(255,183,3,.85)}}
-@media(max-width:900px){.right .btn[data-i="quote"]{display:none}}
+@media(max-width:900px){.right .btn[data-i="quote"]{display:none}}.menu .mobonly{display:none}@media(max-width:900px){.nav .supbtn{display:inline-flex;padding:9px 14px;font-size:13px}.menu.open .mobonly{display:block}.menu .msup{color:#fb8500;font-weight:800}}@media(max-width:1360px) and (min-width:901px){.menu a[href="/about.html#fleet"]{display:none}}@media(max-width:1200px) and (min-width:901px){.menu a[href="/news.html"]{display:none}}@media(max-width:1080px) and (min-width:901px){.menu a[href="/#markets"]{display:none}}
 @media(max-width:420px){.supbtn span{display:none}.supbtn{padding:10px 12px}}
 .intents{grid-template-columns:repeat(2,1fr)}
 .intent.sup{background:linear-gradient(135deg,#ffb703,#fb8500);border-color:#ffb703;color:#0b1a2b}
@@ -364,6 +364,8 @@ html[data-page=about] #about,html[data-page=stock] #stock,html[data-page=news] #
       <a href="/#markets" data-i="nav_markets"></a>
    <a href="/news.html" data-i="nav_news"></a>
    <a href="/contact.html" data-i="ft_contact"></a>
+   <a href="/market/#inscription" class="mobonly msup" data-i="nav_supplier"></a>
+   <a href="/#rfq" class="mobonly" data-i="quote"></a>
   </nav>
   <div class="right">
    <div class="langsel" id="langsel">
