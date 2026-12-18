@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="video-poster.webp" fetchpriority="high">
+<script>try{if(!sessionStorage.getItem('am_bar'))document.documentElement.classList.add('evpre')}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--ink:#0b1a2b;--sky:#4fb3e8;--sky-d:#1f8ecb;--sea:#0e3a5c;--sand:#f5f1ea;--muted:#5b6b7c;--line:#e3e8ee;--wa:#25D366;--wc:#07C160;--li:#0A66C2}
@@ -108,6 +109,7 @@ section{padding:88px 0}
 @media(max-width:600px){.evbar .evlogo{order:0;height:32px}.evbar .evlogo img{height:24px;max-width:110px}}
 .evbar{background:linear-gradient(90deg,var(--sea),var(--sky-d));color:#fff;font-size:14px;overflow:hidden;max-height:0;transition:max-height .5s ease}
 .evbar.on{max-height:120px}
+@media(max-width:600px){html.evpre .evbar{max-height:120px;height:120px}}
 .evbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
 .evbar .evlb{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:999px}
 .evbar .evlb i{width:8px;height:8px;border-radius:50%;background:#5ef08f;animation:pulse 1.6s infinite}
@@ -1171,7 +1173,7 @@ function renderPop(){
  return true;
 }
 function closePop(){$('#evbar').classList.remove('on');try{sessionStorage.setItem('am_bar','1')}catch(e){}}
-function showPop(){let seen=null;try{seen=sessionStorage.getItem('am_bar')}catch(e){}if(seen)return;if(renderPop()){const b=$('#evbar');b.style.transition='none';b.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition=''}))}}
+function showPop(){try{let seen=null;try{seen=sessionStorage.getItem('am_bar')}catch(e){}if(seen)return;if(renderPop()){const b=$('#evbar');b.style.transition='none';b.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition=''}))}}finally{document.documentElement.classList.remove('evpre')}}
 async function loadNews(){
  try{const r=await fetch('news.json?'+Math.floor(Date.now()/36e5),{cache:'no-store'});if(!r.ok)throw 0;NEWS=await r.json()}catch(e){NEWS={items:{}}}
  renderNews();
