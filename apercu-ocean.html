@@ -382,6 +382,11 @@ html[lang=zh-CN] .head h2,html[lang=zh-CN] .hero h1,html[dir=rtl] .head h2,html[
 footer.ft{background:var(--deep)}
 @media(max-width:900px){.intents{grid-template-columns:repeat(2,1fr)}.hero{min-height:auto}.hero .wrap{padding-top:96px}.menu{background:var(--deep);border-bottom:0}}
 @media(max-width:640px){.intents{grid-template-columns:1fr}}
+/* News always visible (tablet and phone) */
+.newsbtn{display:none;color:#fff;font-weight:700;font-size:14px;padding:8px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;white-space:nowrap}
+.newsbtn:hover{color:var(--sky);border-color:var(--sky)}
+@media(max-width:1200px) and (min-width:901px){.menu a[href="/news.html"]{display:inline}.menu{gap:10px;font-size:13.5px}}
+@media(max-width:900px){.newsbtn{display:inline-flex}.menu a[href="/news.html"]{display:none}}
 </style>
 </head>
 <body>
@@ -412,6 +417,7 @@ footer.ft{background:var(--deep)}
    </div>
    <a href="market/#inscription" class="btn supbtn" aria-label="Become a supplier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l1.5 5a3 3 0 0 1-5.5 1.7A3 3 0 0 1 12 12a3 3 0 0 1-4-1.3A3 3 0 0 1 2.5 9zM5 13.5V20h14v-6.5M9.5 20v-4h5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i="nav_supplier">Become a supplier</span></a>
    <a href="#rfq" class="btn" data-i="quote">Request a quote</a>
+   <a href="/news.html" class="newsbtn" data-i="nav_news">News</a>
    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button>
   </div>
  </div>
